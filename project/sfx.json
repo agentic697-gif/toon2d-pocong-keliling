@@ -1,0 +1,92 @@
+[
+ {
+  "type": "wind",
+  "t": 0,
+  "t2": 44.5,
+  "gain": -20,
+  "fade_in": 0.5,
+  "fade_out": 2.0
+ },
+ {
+  "type": "boom",
+  "w": 0,
+  "off": -0.05,
+  "gain": -8
+ },
+ {
+  "type": "steps",
+  "w": 10,
+  "w2": 16,
+  "gain": -10
+ },
+ {
+  "type": "knocks",
+  "w": 19,
+  "off": 0.05,
+  "n": 3,
+  "gain": -3,
+  "pan": 0.4
+ },
+ {
+  "type": "bell",
+  "w": 26,
+  "off": -0.1,
+  "gain": -11,
+  "f": 174.6,
+  "pan": -0.3
+ },
+ {
+  "type": "heartbeat",
+  "w": 30,
+  "w2": 38,
+  "gain": -11
+ },
+ {
+  "type": "creak",
+  "w": 40,
+  "gain": -9
+ },
+ {
+  "type": "steps",
+  "w": 49,
+  "w2": 54,
+  "gain": -9
+ },
+ {
+  "type": "riser",
+  "w": 54,
+  "dur": 1.8,
+  "gain": -13
+ },
+ {
+  "type": "eerie",
+  "w": 61,
+  "dur": 2.4,
+  "gain": -10,
+  "pan": -0.4
+ },
+ {
+  "type": "scratch",
+  "w": 69,
+  "dur": 1.2,
+  "gain": -10,
+  "pan": 0.4
+ },
+ {
+  "type": "hit",
+  "w": 77,
+  "gain": -3
+ },
+ {
+  "type": "boom",
+  "w": 77,
+  "off": 0.3,
+  "gain": -5
+ },
+ {
+  "type": "bell",
+  "w": 85,
+  "gain": -12,
+  "f": 146.8
+ }
+]

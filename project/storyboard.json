@@ -1,0 +1,780 @@
+{
+ "title": "Pocong Keliling (horror toon2d/bellwitch)",
+ "fps": 30,
+ "end_pad": 0.9,
+ "lowercase": false,
+ "caps": true,
+ "scenes": [
+  {
+   "id": "kampung",
+   "start_word": 0,
+   "set": "bell_farm",
+   "mood": "haunt",
+   "cast": [
+    {
+     "id": "pocong",
+     "type": "spirit",
+     "x": 280,
+     "y": 1900,
+     "scale": 1.05,
+     "z": 0.92,
+     "expr": "neutral",
+     "dir": 1
+    }
+   ],
+   "keys": [
+    {
+     "w": 0,
+     "frame": [
+      540,
+      1300,
+      1500
+     ]
+    },
+    {
+     "w": 3,
+     "frame": "pocong:face"
+    }
+   ],
+   "acts": [
+    {
+     "who": "pocong",
+     "w": 3,
+     "x": 760,
+     "y": 1900,
+     "dur": 2.4
+    }
+   ],
+   "items": [
+    {
+     "kind": "card",
+     "w": 12,
+     "w2": 16,
+     "style": "paper",
+     "text": "SURAT",
+     "sub": "kuning",
+     "x": 540,
+     "y": 1050,
+     "scale": 0.85,
+     "size": 96,
+     "size2": 54,
+     "z": 0.92
+    }
+   ],
+   "fx": [
+    {
+     "kind": "mist",
+     "w": 0,
+     "w2": 16
+    },
+    {
+     "kind": "flicker",
+     "w": 0,
+     "dur": 0.4,
+     "dark": 0.55
+    }
+   ]
+  },
+  {
+   "id": "tengahmalam",
+   "start_word": 16,
+   "set": "cabin",
+   "mood": "haunt",
+   "cast": [
+    {
+     "id": "warga",
+     "type": "farmer",
+     "x": 360,
+     "y": 1620,
+     "scale": 1.1,
+     "z": 0.95,
+     "pose": "stand",
+     "expr": "scared",
+     "dir": 1
+    },
+    {
+     "id": "pocong",
+     "type": "spirit",
+     "x": 760,
+     "y": 1560,
+     "scale": 1.0,
+     "z": 0.92,
+     "expr": "neutral",
+     "dir": -1
+    }
+   ],
+   "keys": [
+    {
+     "w": 16,
+     "frame": "two"
+    },
+    {
+     "w": 20,
+     "frame": "pocong:face"
+    }
+   ],
+   "acts": [
+    {
+     "who": "warga",
+     "w": 22,
+     "expr": "shocked"
+    }
+   ],
+   "items": [
+    {
+     "kind": "card",
+     "w": 16,
+     "w2": 22,
+     "style": "paper",
+     "text": "SURAT",
+     "x": 620,
+     "y": 980,
+     "scale": 0.7,
+     "size": 90,
+     "z": 0.92
+    },
+    {
+     "kind": "rings",
+     "w": 19,
+     "hits": [
+      0.1,
+      0.55,
+      1.0
+     ],
+     "x": 760,
+     "y": 900,
+     "scale": 1.0,
+     "z": 1.0
+    }
+   ],
+   "fx": [
+    {
+     "kind": "flicker",
+     "w": 19,
+     "dur": 0.4,
+     "dark": 0.6
+    },
+    {
+     "kind": "mist",
+     "w": 16,
+     "w2": 30
+    }
+   ]
+  },
+  {
+   "id": "meninggal",
+   "start_word": 22,
+   "set": "graveyard",
+   "mood": "haunt",
+   "cast": [],
+   "keys": [
+    {
+     "w": 22,
+     "frame": [
+      540,
+      1350,
+      1400
+     ]
+    },
+    {
+     "w": 26,
+     "frame": [
+      540,
+      1450,
+      1000
+     ]
+    }
+   ],
+   "acts": [],
+   "items": [
+    {
+     "kind": "coffin",
+     "w": 24,
+     "w2": 30,
+     "x": 540,
+     "y": 1900,
+     "scale": 1.1,
+     "drop": 1.2,
+     "z": 0.92
+    },
+    {
+     "kind": "card",
+     "w": 26,
+     "w2": 30,
+     "style": "stone",
+     "text": "BESOK",
+     "sub": "PAGI",
+     "x": 540,
+     "y": 1150,
+     "scale": 0.8,
+     "size": 64,
+     "size2": 56,
+     "z": 0.92
+    }
+   ],
+   "fx": [
+    {
+     "kind": "lightning",
+     "w": 26
+    },
+    {
+     "kind": "mist",
+     "w": 22,
+     "w2": 30
+    }
+   ]
+  },
+  {
+   "id": "tujuh",
+   "start_word": 30,
+   "set": "bell_farm",
+   "mood": "haunt",
+   "cast": [
+    {
+     "id": "pocong",
+     "type": "spirit",
+     "x": 300,
+     "y": 1900,
+     "scale": 1.05,
+     "z": 0.92,
+     "expr": "neutral",
+     "dir": 1
+    }
+   ],
+   "keys": [
+    {
+     "w": 30,
+     "frame": [
+      540,
+      1300,
+      1500
+     ]
+    },
+    {
+     "w": 33,
+     "frame": "pocong"
+    }
+   ],
+   "acts": [
+    {
+     "who": "pocong",
+     "w": 31,
+     "x": 780,
+     "y": 1900,
+     "dur": 2.6
+    }
+   ],
+   "items": [
+    {
+     "kind": "calendar",
+     "w": 30,
+     "w2": 38,
+     "head": "MALAM KE",
+     "seq": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "x": 540,
+     "y": 950,
+     "scale": 0.95,
+     "size": 150,
+     "z": 0.92
+    }
+   ],
+   "fx": [
+    {
+     "kind": "mist",
+     "w": 30,
+     "w2": 38
+    },
+    {
+     "kind": "flicker",
+     "w": 35,
+     "dur": 0.35,
+     "dark": 0.5
+    }
+   ]
+  },
+  {
+   "id": "warga",
+   "start_word": 38,
+   "set": "cabin",
+   "mood": "haunt",
+   "cast": [
+    {
+     "id": "warga",
+     "type": "farmer",
+     "x": 340,
+     "y": 1620,
+     "scale": 1.05,
+     "z": 0.95,
+     "pose": "stand",
+     "expr": "scared",
+     "dir": 1
+    },
+    {
+     "id": "warga2",
+     "type": "girl",
+     "x": 720,
+     "y": 1620,
+     "scale": 0.95,
+     "z": 0.95,
+     "pose": "stand",
+     "expr": "scared",
+     "dir": -1
+    }
+   ],
+   "keys": [
+    {
+     "w": 38,
+     "frame": "two"
+    },
+    {
+     "w": 41,
+     "frame": "warga:face"
+    }
+   ],
+   "acts": [
+    {
+     "who": "warga",
+     "w": 40,
+     "pose": "point",
+     "expr": "shocked"
+    },
+    {
+     "who": "warga2",
+     "w": 43,
+     "expr": "shocked"
+    }
+   ],
+   "items": [
+    {
+     "kind": "eyes",
+     "w": 42,
+     "w2": 45,
+     "pairs": [
+      [
+       880,
+       980,
+       1.1
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "kind": "tunnel",
+     "w": 38,
+     "w2": 45,
+     "strength": 0.7
+    },
+    {
+     "kind": "blackout",
+     "w": 43,
+     "w2": 45,
+     "fade": 0.2,
+     "fade_out": 0.1
+    }
+   ]
+  },
+  {
+   "id": "tetapdatang",
+   "start_word": 45,
+   "set": "bell_farm",
+   "mood": "haunt",
+   "cast": [
+    {
+     "id": "pocong",
+     "type": "spirit",
+     "x": 240,
+     "y": 1900,
+     "scale": 1.1,
+     "z": 0.92,
+     "expr": "neutral",
+     "dir": 1
+    }
+   ],
+   "keys": [
+    {
+     "w": 45,
+     "frame": [
+      540,
+      1300,
+      1500
+     ]
+    },
+    {
+     "w": 49,
+     "frame": "pocong"
+    }
+   ],
+   "acts": [
+    {
+     "who": "pocong",
+     "w": 46,
+     "x": 820,
+     "y": 1900,
+     "dur": 3.0
+    }
+   ],
+   "items": [
+    {
+     "kind": "orbs",
+     "w": 45,
+     "w2": 54,
+     "x": 540,
+     "y": 1100,
+     "scale": 1.0,
+     "z": 0.92
+    }
+   ],
+   "fx": [
+    {
+     "kind": "mist",
+     "w": 45,
+     "w2": 54
+    },
+    {
+     "kind": "shake",
+     "w": 48,
+     "dur": 0.5,
+     "amp": 8,
+     "decay": 5
+    }
+   ]
+  },
+  {
+   "id": "satulagi",
+   "start_word": 54,
+   "set": "bell_farm",
+   "mood": "dread",
+   "cast": [
+    {
+     "id": "pocong",
+     "type": "spirit",
+     "x": 540,
+     "y": 1900,
+     "scale": 1.25,
+     "z": 0.92,
+     "expr": "neutral",
+     "dir": 1
+    }
+   ],
+   "keys": [
+    {
+     "w": 54,
+     "frame": "pocong"
+    },
+    {
+     "w": 57,
+     "frame": "pocong:face"
+    }
+   ],
+   "acts": [],
+   "items": [
+    {
+     "kind": "card",
+     "w": 56,
+     "w2": 61,
+     "style": "paper",
+     "text": "SATU",
+     "sub": "lagi",
+     "x": 540,
+     "y": 1020,
+     "scale": 0.85,
+     "size": 100,
+     "size2": 56,
+     "z": 0.92
+    }
+   ],
+   "fx": [
+    {
+     "kind": "redpulse",
+     "w": 54,
+     "w2": 61
+    },
+    {
+     "kind": "mist",
+     "w": 54,
+     "w2": 61
+    }
+   ]
+  },
+  {
+   "id": "kuburan",
+   "start_word": 61,
+   "set": "graveyard",
+   "mood": "haunt",
+   "cast": [
+    {
+     "id": "pocong",
+     "type": "spirit",
+     "x": 400,
+     "y": 1780,
+     "scale": 1.15,
+     "z": 0.92,
+     "expr": "neutral",
+     "dir": 1
+    }
+   ],
+   "keys": [
+    {
+     "w": 61,
+     "frame": [
+      540,
+      1300,
+      1450
+     ]
+    },
+    {
+     "w": 65,
+     "frame": [
+      620,
+      1350,
+      1050
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "who": "pocong",
+     "w": 62,
+     "x": 560,
+     "y": 1780,
+     "dur": 1.6
+    }
+   ],
+   "items": [
+    {
+     "kind": "card",
+     "w": 64,
+     "w2": 67,
+     "style": "stone",
+     "text": "POCONG",
+     "sub": "KELILING",
+     "x": 800,
+     "y": 1350,
+     "scale": 0.72,
+     "size": 52,
+     "size2": 44,
+     "z": 0.92
+    }
+   ],
+   "fx": [
+    {
+     "kind": "mist",
+     "w": 61,
+     "w2": 71
+    },
+    {
+     "kind": "flicker",
+     "w": 65,
+     "dur": 0.4,
+     "dark": 0.55
+    }
+   ]
+  },
+  {
+   "id": "buka",
+   "start_word": 67,
+   "set": "graveyard",
+   "mood": "dread",
+   "cast": [
+    {
+     "id": "pocong",
+     "type": "spirit",
+     "x": 540,
+     "y": 1780,
+     "scale": 1.3,
+     "z": 0.92,
+     "expr": "neutral",
+     "dir": 1
+    }
+   ],
+   "keys": [
+    {
+     "w": 67,
+     "frame": "pocong"
+    },
+    {
+     "w": 71,
+     "frame": [
+      540,
+      1150,
+      1050
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "who": "pocong",
+     "w": 71,
+     "expr": "angry"
+    }
+   ],
+   "items": [
+    {
+     "kind": "card",
+     "w": 69,
+     "w2": 77,
+     "style": "paper",
+     "text": "UNTUK",
+     "sub": "siapa?",
+     "x": 540,
+     "y": 1000,
+     "scale": 0.9,
+     "size": 92,
+     "size2": 58,
+     "z": 0.92
+    }
+   ],
+   "fx": [
+    {
+     "kind": "tunnel",
+     "w": 67,
+     "w2": 77,
+     "strength": 0.75
+    },
+    {
+     "kind": "redpulse",
+     "w": 71,
+     "w2": 77
+    }
+   ]
+  },
+  {
+   "id": "namanya",
+   "start_word": 77,
+   "set": "graveyard",
+   "mood": "dread",
+   "cast": [
+    {
+     "id": "pocong",
+     "type": "spirit",
+     "x": 540,
+     "y": 1780,
+     "scale": 1.55,
+     "z": 0.92,
+     "expr": "angry",
+     "dir": 1
+    }
+   ],
+   "keys": [
+    {
+     "w": 77,
+     "frame": "pocong:face"
+    },
+    {
+     "w": 78,
+     "frame": [
+      540,
+      1100,
+      900
+     ]
+    }
+   ],
+   "acts": [],
+   "items": [
+    {
+     "kind": "card",
+     "w": 77,
+     "w2": 79,
+     "style": "paper",
+     "text": "NAMAKU",
+     "x": 540,
+     "y": 1500,
+     "scale": 0.95,
+     "size": 96,
+     "z": 0.92
+    },
+    {
+     "kind": "eyes",
+     "w": 77,
+     "w2": 79,
+     "pairs": [
+      [
+       540,
+       900,
+       1.8
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "kind": "shake",
+     "w": 77,
+     "dur": 0.7,
+     "amp": 14,
+     "decay": 5
+    },
+    {
+     "kind": "lightning",
+     "w": 77
+    },
+    {
+     "kind": "redpulse",
+     "w": 77,
+     "w2": 79
+    }
+   ]
+  },
+  {
+   "id": "sepi",
+   "start_word": 79,
+   "set": "bell_farm",
+   "mood": "haunt",
+   "cast": [],
+   "keys": [
+    {
+     "w": 79,
+     "frame": [
+      540,
+      1300,
+      1500
+     ]
+    },
+    {
+     "w": 85,
+     "frame": [
+      540,
+      1200,
+      1150
+     ]
+    }
+   ],
+   "acts": [],
+   "items": [
+    {
+     "kind": "orbs",
+     "w": 79,
+     "w2": 93,
+     "x": 540,
+     "y": 1150,
+     "scale": 0.9,
+     "z": 0.92
+    }
+   ],
+   "fx": [
+    {
+     "kind": "mist",
+     "w": 79,
+     "w2": 93
+    },
+    {
+     "kind": "blackout",
+     "w": 91,
+     "off": 0.4,
+     "dur": 1.4,
+     "fade": 0.35,
+     "fade_out": 0.05
+    }
+   ]
+  }
+ ]
+}

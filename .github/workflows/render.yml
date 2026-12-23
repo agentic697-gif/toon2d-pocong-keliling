@@ -1,0 +1,111 @@
+name: render-pocong
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [stills, full]
+        default: stills
+jobs:
+  stills:
+    if: inputs.mode == 'stills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q -r requirements.txt && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: plan + stills
+        run: |
+          python t2d.py plan project
+          python t2d.py stills project --at 1.5,5,9,13,17,21,25,29,33,37,40,43
+          ls project/stills/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills
+          path: project/stills/*.png
+  chunk:
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {idx: 0, start: 0, end: 4}
+          - {idx: 1, start: 4, end: 8}
+          - {idx: 2, start: 8, end: 12}
+          - {idx: 3, start: 12, end: 14}
+          - {idx: 4, start: 14, end: 16}
+          - {idx: 5, start: 16, end: 18}
+          - {idx: 6, start: 18, end: 20}
+          - {idx: 7, start: 20, end: 22}
+          - {idx: 8, start: 22, end: 24}
+          - {idx: 9, start: 24, end: 26}
+          - {idx: 10, start: 26, end: 28}
+          - {idx: 11, start: 28, end: 30}
+          - {idx: 12, start: 30, end: 32}
+          - {idx: 13, start: 32, end: 34}
+          - {idx: 14, start: 34, end: 36}
+          - {idx: 15, start: 36, end: 38}
+          - {idx: 16, start: 38, end: 40}
+          - {idx: 17, start: 40, end: 42}
+          - {idx: 18, start: 42, end: 44}
+          - {idx: 19, start: 44, end: 46}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q -r requirements.txt && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: render slice
+        run: |
+          python t2d.py plan project
+          python t2d.py render project --budget 1500 --workers 4 --start ${{ matrix.start }} --end ${{ matrix.end }}
+          ls -la project/chunks/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: segs-${{ matrix.idx }}
+          path: project/chunks/seg_*.mp4
+  final:
+    if: inputs.mode == 'full'
+    needs: chunk
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q -r requirements.txt && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: segs-*
+          path: dl
+          merge-multiple: true
+      - name: join + preview + contact
+        run: |
+          python t2d.py plan project
+          mkdir -p project/chunks
+          cp dl/seg_*.mp4 project/chunks/
+          ls project/chunks/ | sort
+          python3 - <<'EOF'
+          import os,hashlib
+          segs=sorted(x for x in os.listdir('project/chunks') if x.startswith('seg_'))
+          print('segments:',len(segs),segs)
+          assert segs==['seg_%05d.mp4'%i for i in range(len(segs))], 'segment gap!'
+          h=hashlib.sha256(open('project/plan.json','rb').read()).hexdigest()[:16]
+          open('project/chunks/plan.sha','w').write(h)
+          EOF
+          python t2d.py join project
+          python t2d.py check project || true
+          ffmpeg -v error -y -i project/final.mp4 -vf scale=720:1280 -c:v libx264 -crf 28 -preset medium -c:a aac -b:a 128k -movflags +faststart preview-720p.mp4
+          ffmpeg -v error -y -i project/final.mp4 -vf "select='eq(n\,45)+eq(n\,210)+eq(n\,390)+eq(n\,570)+eq(n\,750)+eq(n\,930)+eq(n\,1110)+eq(n\,1290)',scale=360:640,tile=4x2" -vsync vfr -frames:v 1 contact-sheet.jpg
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate,codec_name -of default=noprint_wrappers=1 project/final.mp4
+          md5sum project/final.mp4 preview-720p.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-bundle
+          path: |
+            project/final.mp4
+            preview-720p.mp4
+            contact-sheet.jpg
